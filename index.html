@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Score CallBreak</title>
+    <meta 
+        name="description" 
+        content="A powerful browser-based scoring application for the famous card game Call Break. With its automated rule validation, instantaneous total computations, and persistency layer to save game progress locally, this application takes the role of conventional scoresheets. Ideal for groups of four players."
+    >
+    <meta
+        name="keywords" 
+        content="Call Break, Callbreak, Score Tracker, Easy Score Callbreak, Point Calculator, Card Game, Spades, Digital Scoreboard, Lakdi, Ghochi, Web App, Score Sheet, 4 Player Game, Call Break Rules"
+    >
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="logo">Easy Score CallBreak</div>
+            <div id="round-indicator" class="badge hidden">
+                Round <span id="current-round-display">1</span>/12
+            </div>
+            <button id="reset-btn" onclick="resetGame()" class="btn-reset hidden">
+                Reset
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div id="setup-screen" class="setup-container">
+            <div class="title-group">
+                <h2>New Game</h2>
+                <p>Enter 4 player names to start</p>
+            </div>
+
+            <form id="setup-form" onsubmit="startGame(event)" class="card">
+                <div class="form-group">
+                    <label>Player 1</label>
+                    <input type="text" id="p1-name" required placeholder="e.g. Subir">
+                </div>
+                <div class="form-group">
+                    <label>Player 2</label>
+                    <input type="text" id="p2-name" required placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <label>Player 3</label>
+                    <input type="text" id="p3-name" required placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <label>Player 4</label>
+                    <input type="text" id="p4-name" required placeholder="Name">
+                </div>
+                
+                <button type="submit" class="btn-primary">Start Game</button>
+            </form>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            
+            <section class="grid-2" id="scoreboard">
+                </section>
+
+            <section id="input-section" class="card">
+                <h2 style="font-size: 1.125rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 6px; height: 20px; background: var(--primary); border-radius: 4px; display:inline-block;"></span>
+                    Record Round <span id="input-round-num">1</span>
+                </h2>
+
+                <div class="input-row-header">
+                    <div style="text-align:left; padding-left: 4px;">Player</div>
+                    <div>Bid</div>
+                    <div>Won</div>
+                </div>
+
+                <div id="input-rows">
+                    </div>
+
+                <button onclick="submitRound()" class="btn-primary">
+                    Calculate & Next
+                </button>
+            </section>
+
+            <section id="game-over-msg" class="card hidden" style="text-align: center;">
+                <h2 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 1rem;">Game Over!</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">The 12 rounds are complete.</p>
+                <button onclick="resetGame()" class="btn-primary" style="background-color: var(--border);">Start New Game</button>
+            </section>
+
+            <section class="history-section">
+                <h3 style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">History</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rnd</th>
+                                <th id="hist-th-1">P1</th>
+                                <th id="hist-th-2">P2</th>
+                                <th id="hist-th-3">P3</th>
+                                <th id="hist-th-4">P4</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="./index.js"></script>
+</body>
+</html>

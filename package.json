@@ -1,0 +1,32 @@
+{
+  "name": "easyscorecallbreak",
+  "version": "1.0.0",
+  "description": "A powerful browser-based scoring application for the famous card game Call Break. With its automated rule validation, instantaneous total computations, and persistency layer to save game progress locally, this application takes the role of conventional scoresheets. Ideal for groups of four players.",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "Call Break",
+    "Score Tracker",
+    "Callbreak",
+    "Callbreak Online Tracker",
+    "Callbreak Points Tracker",
+    "Score Tracker",
+    "Easy Score Callbreak",
+    "Point Calculator",
+    "Card Game",
+    "Spades",
+    "Digital Scoreboard",
+    "Lakdi",
+    "Ghochi",
+    "Web App",
+    "Score Sheet",
+    "4 Player Game",
+    "Call Break Rules",
+    "Call Break Hisaab",
+    "Indian Card Games"
+  ],
+  "author": "Subir Mondal",
+  "license": "ISC"
+}
